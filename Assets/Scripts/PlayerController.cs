@@ -9,10 +9,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] private InputActionAsset PlayerControls;
     [SerializeField] private string actionMap = "Player1";
-    private float playerHeight;
     private InputAction moveAction;
     private InputAction jumpAction;
     private InputAction attackAction;
+
+    public SpriteRenderer idleAnim;
+    private CapsuleCollider2D hitbox;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
@@ -31,7 +33,7 @@ public class PlayerController : MonoBehaviour
         jumpAction = playerMap.FindAction("Jump");
         attackAction = playerMap.FindAction("Attack");
         rb = GetComponent<Rigidbody2D>();
-        playerHeight = GetComponent<SpriteRenderer>().bounds.size.y;
+        hitbox = GetComponent<CapsuleCollider2D>();
     }
 
     // FixedUpdate is called 50 times a second or something instead of per frame like the Update function
@@ -46,7 +48,6 @@ public class PlayerController : MonoBehaviour
         }
         moveInput = moveAction.ReadValue<Vector2>(); // read movement keys defined as a 2D vector
         jumpInput = jumpAction.IsPressed();
-        //Debug.Log(moveInput);
         Vector2 velocity = new Vector2(moveInput.x * speed, rb.linearVelocityY); // input x times speed
         rb.linearVelocity = velocity;
     }
@@ -57,15 +58,17 @@ public class PlayerController : MonoBehaviour
     /// <returns> true if hit, false otherwise </returns>
     private bool IsGrounded()
     {
-        RaycastHit2D ray = Physics2D.Raycast(transform.position, Vector2.down, 1f + .1f);
+        float raycastDepth = hitbox.bounds.size.y/2 + .1f;
+        //Debug.Log(raycastDepth);
+        RaycastHit2D ray = Physics2D.Raycast(transform.position, Vector2.down, raycastDepth);
         
         if (ray.collider != null)
         {
-            Debug.DrawRay(transform.position, Vector2.down * (playerHeight/2 + .1f), Color.red, 1f);
+            Debug.DrawRay(transform.position, Vector2.down * (raycastDepth), Color.red, 1f);
             return true;
         } else
         {
-            Debug.DrawRay(transform.position, Vector2.down * (playerHeight/2 + .1f), Color.green, 1f);
+            Debug.DrawRay(transform.position, Vector2.down * (raycastDepth), Color.green, 1f);
             return false;
         }
     }
