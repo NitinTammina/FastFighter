@@ -55,7 +55,7 @@
                     "name": "Jump",
                     "type": "Button",
                     "id": "80cf7e49-ca8d-4e5a-ba3f-1007097e4a0b",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -64,7 +64,7 @@
                     "name": "Previous",
                     "type": "Button",
                     "id": "0ee17db1-222b-417c-a637-9fff1cd4a848",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -82,7 +82,7 @@
                     "name": "Sprint",
                     "type": "Button",
                     "id": "74d5a0ac-7ab3-4245-a339-de340bd4261d",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -114,7 +114,7 @@
                 {
                     "name": "up",
                     "id": "30ddf83a-556c-4a25-a496-998cd64dd826",
-                    "path": "<Keyboard>/upArrow",
+                    "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -125,7 +125,7 @@
                 {
                     "name": "down",
                     "id": "e22dc74a-5892-4e93-acc3-d85e447104ec",
-                    "path": "<Keyboard>/downArrow",
+                    "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -136,7 +136,7 @@
                 {
                     "name": "left",
                     "id": "ddfef011-5302-4561-83c0-7e01031d135f",
-                    "path": "<Keyboard>/leftArrow",
+                    "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -147,7 +147,7 @@
                 {
                     "name": "right",
                     "id": "031a4f3d-3fdd-4fb6-8e6b-e4ed8552ec4e",
-                    "path": "<Keyboard>/rightArrow",
+                    "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -268,7 +268,7 @@
                 {
                     "name": "",
                     "id": "967fbb9a-dab5-4a1a-bed5-887ce47f19d7",
-                    "path": "<Keyboard>/enter",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -334,7 +334,7 @@
                 {
                     "name": "",
                     "id": "37220346-ebe7-4c81-9af4-bc85a0b0a158",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -422,7 +422,7 @@
                 {
                     "name": "",
                     "id": "fc59586d-70d0-4677-95a0-5a66d5825672",
-                    "path": "<Keyboard>/c",
+                    "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -494,7 +494,7 @@
                     "name": "Previous",
                     "type": "Button",
                     "id": "b9e88ebb-7ab3-4e59-908f-6a5b77bffc5e",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -512,7 +512,7 @@
                     "name": "Sprint",
                     "type": "Button",
                     "id": "c55b64a1-6c1e-4670-aa38-56bac64a805c",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -544,7 +544,7 @@
                 {
                     "name": "up",
                     "id": "be55f872-d74e-4406-be4e-497566f543da",
-                    "path": "<Keyboard>/w",
+                    "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -555,7 +555,7 @@
                 {
                     "name": "down",
                     "id": "51ba8b74-8c3a-4551-9903-ee2406a51ded",
-                    "path": "<Keyboard>/s",
+                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -566,7 +566,7 @@
                 {
                     "name": "left",
                     "id": "dd4988c0-b0b9-4eb1-ba25-b7674be13022",
-                    "path": "<Keyboard>/a",
+                    "path": "<Keyboard>/leftArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -577,7 +577,7 @@
                 {
                     "name": "right",
                     "id": "0e138b44-8ce2-4129-bc13-ab016d62f26e",
-                    "path": "<Keyboard>/d",
+                    "path": "<Keyboard>/rightArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -698,7 +698,7 @@
                 {
                     "name": "",
                     "id": "febaa8c8-eb62-44fe-9d90-ad71eb888d24",
-                    "path": "<Keyboard>/enter",
+                    "path": "<Keyboard>/numpad0",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -764,7 +764,7 @@
                 {
                     "name": "",
                     "id": "0f769440-c8ad-4649-a448-2adaa9f81c63",
-                    "path": "<Keyboard>/z",
+                    "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -852,7 +852,7 @@
                 {
                     "name": "",
                     "id": "27b07580-5243-46af-be0c-d4557d8f8963",
-                    "path": "<Keyboard>/c",
+                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
