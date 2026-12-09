@@ -1,42 +1,52 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private Slider healthBar;
-    public float CurrentHealth => currentHealth;
 
     private float currentHealth;
+    private SpriteJuice juice;
+
+    public float CurrentHealth => currentHealth;
+    public bool IsDead => currentHealth <= 0f;
 
     void Awake()
     {
+        juice = GetComponent<SpriteJuice>();
         currentHealth = maxHealth;
-        healthBar.maxValue = maxHealth;
-        healthBar.value = currentHealth;
+        if (healthBar != null)
+        {
+            healthBar.maxValue = maxHealth;
+            healthBar.value = currentHealth;
+        }
     }
 
     public void TakeDamage(float amount)
     {
-        currentHealth = Mathf.Clamp(currentHealth - amount, 0f, maxHealth);
-        healthBar.value = currentHealth;
+        if (IsDead) return;
 
-        if (currentHealth <= 0f)
-            Die();
+        currentHealth = Mathf.Clamp(currentHealth - amount, 0f, maxHealth);
+        if (healthBar != null) healthBar.value = currentHealth;
+
+        if (currentHealth <= 0f) Die();
+        else if (juice != null) juice.Flash();
     }
 
     private void Die()
     {
         Debug.Log(name + " was defeated");
-        // later: disable controls, play animation, show a win screen
-        GetComponent<PlayerController>().enabled = false;
-    }
 
-    // TEMPORARY test: press H to take 10 damage. Delete this later.
-    void Update()
-    {
-        if (Keyboard.current.hKey.wasPressedThisFrame)
-            TakeDamage(10f);
+        var controller = GetComponent<PlayerController>();
+        if (controller != null) controller.enabled = false;   // locks controls
+
+        var rb = GetComponent<Rigidbody2D>();
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+
+        if (juice != null) juice.SetDefeated();
+
+        var timer = FindFirstObjectByType<FightTimer>();
+        if (timer != null) timer.StopTimer();
     }
 }
